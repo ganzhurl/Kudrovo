@@ -40,7 +40,9 @@
   }
   .layers button:hover{border-color:#A9A296}
   .layers button.active{border-color:#22201D;color:#22201D;font-weight:600;box-shadow:inset 0 0 0 1px #22201D}
-  .plan svg{display:block;width:100%;height:auto}
+  .plan svg,.plan img{display:block;width:100%;height:auto}
+  .plan-img-wrap{position:relative;width:100%;background:#fff;border-radius:8px;overflow:hidden}
+  .plan-fallback{display:none;padding:60px 20px;text-align:center;color:#6B6255;background:#F7F3EA;border:1px dashed #C8C0B2;border-radius:8px;font-size:14px}
   .hint{font-size:12.5px;color:#8A8478;margin-top:10px}
   .legend{
     display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 20px;
@@ -49,14 +51,14 @@
   }
   .leg{display:flex;gap:9px;align-items:flex-start;line-height:1.4}
   .chip{width:14px;height:14px;border-radius:2px;border:1px solid #8A8478;flex:0 0 auto;margin-top:3px}
-  .c-wh{background:#D7E6F0;border-color:#1F5F8B}
-  .c-pr{background:#F3E3D0;border-color:#B5651D}
-  .c-op{background:#E7E2D6;border-style:dashed}
-  .c-pk{background:#C9D8C0;border-color:#6B8F5A}
-  .c-sv{background:#E5E1D6;border-style:dashed}
-  .c-lep{background:repeating-linear-gradient(45deg,#F6D9D9 0 3px,#C0392B 3px 4.4px);border-color:#C0392B}
-  .c-kad{background:#FDF3D0;border-color:#D9A441;border-style:dashed}
-  .c-rt{background:linear-gradient(90deg,#7A2E2D 0 40%,transparent 40% 60%,#7A2E2D 60% 100%);border:none;height:4px;margin-top:8px}
+  .c-bnd{background:#fff;border:2px solid #1A1A1A}
+  .c-road{background:#C8C7C4;border-color:#8E8C88}
+  .c-bld{background:#A2A6AD;border-color:#3B3E45}
+  .c-open{background:#F4E8D1;border-color:#C9B99A}
+  .c-lep2{background:repeating-linear-gradient(45deg,#FCE8FC 0 3px,#E07BE0 3px 4.6px);border-color:#D982D9}
+  .c-cont{background:linear-gradient(90deg,#4B6E9E 0 25%,#C4573D 25% 50%,#3E6B5C 50% 75%,#C9823B 75% 100%);border-color:#555}
+  .c-rt2{background:repeating-linear-gradient(90deg,#333 0 4px,transparent 4px 7px);border:none;height:3px;margin-top:9px}
+  .c-grn{background:#A8C96E;border-color:#6F8F43}
   .leg small{color:#8A8478;font-size:11.5px}
 
   .iso{background:#fff;border:1px solid #E4DFD5;border-radius:12px;padding:0;overflow:hidden;margin-top:26px}
@@ -185,166 +187,25 @@
         <button type="button" class="active" data-layer="ly-lim">Ограничения</button>
       </div>
 
-      <svg viewBox="0 0 1180 720" xmlns="http://www.w3.org/2000/svg" role="img"
-           aria-label="Генплан участка 47:07:1044001:141 неправильной формы: складской блок, производственно-сервисные модули, открытые площадки, охранные зоны ЛЭП и придорожная полоса КАД">
-        <defs>
-          <pattern id="hatch-lep" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <line x1="0" y1="0" x2="0" y2="16" stroke="#C0392B" stroke-width="2.4"/>
-          </pattern>
-          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="2.5" markerHeight="2.5" orient="auto">
-            <path d="M0 0 L10 5 L0 10 Z" fill="#7A2E2D"/>
-          </marker>
-          <marker id="arrN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M0 0 L10 5 L0 10 Z" fill="#44403A"/>
-          </marker>
-        </defs>
+      <div class="plan-img-wrap">
+        <img src="plan.jpg" alt="Схема участка сверху"
+             onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='plan.png';}else{this.style.display='none';document.getElementById('plan-placeholder').style.display='block';}">
+        <div id="plan-placeholder" class="plan-fallback">
+          Файл схемы не найден. Сохраните референс в папку с <b>index.html</b> как <b>plan.jpg</b> или <b>plan.png</b>.
+        </div>
+      </div>
 
-        <rect x="0.5" y="0.5" width="1179" height="719" fill="#FFFFFF" stroke="#D8D2C7"/>
-
-        <polygon points="110.5,118.1 1099.8,310.3 676.4,602.7 79.8,556.5"
-                 fill="#FBF9F4" stroke="#8A8478" stroke-width="2" stroke-linejoin="round"/>
-
-        <g class="ly-lim" transform="translate(480 390) rotate(7) scale(0.46) translate(-590 -370)">
-          <rect x="70" y="562" width="1040" height="118" fill="#FDF3D0" stroke="#D9A441" stroke-width="3.1" stroke-dasharray="22 11"/>
-        </g>
-
-        <g class="ly-build" transform="translate(480 390) rotate(7) scale(0.46) translate(-590 -370)"
-           fill="#D8D2C7" stroke="#6B6255" stroke-width="3.6">
-          <rect x="510" y="210" width="340" height="200"/>
-          <rect x="290" y="210" width="175" height="92"/>
-          <rect x="290" y="322" width="175" height="88"/>
-          <rect x="102" y="102" width="156" height="178" stroke-dasharray="13 9"/>
-          <rect x="102" y="296" width="156" height="128" stroke-dasharray="13 9"/>
-          <rect x="902" y="102" width="176" height="322" stroke-dasharray="13 9"/>
-          <rect x="480" y="478" width="130" height="50"/>
-          <rect x="720" y="574" width="366" height="94" stroke-dasharray="18 9"/>
-          <rect x="600" y="548" width="90" height="30" fill="#FFFFFF"/>
-          <circle cx="400" cy="512" r="34" stroke-dasharray="11 9"/>
-        </g>
-
-        <g class="ly-zone" transform="translate(480 390) rotate(7) scale(0.46) translate(-590 -370)">
-          <rect x="510" y="210" width="340" height="200" fill="#D7E6F0" stroke="#1F5F8B" stroke-width="3.6"/>
-          <rect x="290" y="210" width="175" height="92" fill="#F3E3D0" stroke="#B5651D" stroke-width="3.6"/>
-          <rect x="290" y="322" width="175" height="88" fill="#F3E3D0" stroke="#B5651D" stroke-width="3.6"/>
-          <rect x="102" y="102" width="156" height="178" fill="#E7E2D6" stroke="#8A8478" stroke-width="3.6" stroke-dasharray="13 9"/>
-          <rect x="102" y="296" width="156" height="128" fill="#E7E2D6" stroke="#8A8478" stroke-width="3.6" stroke-dasharray="13 9"/>
-          <rect x="902" y="102" width="176" height="322" fill="#E7E2D6" stroke="#8A8478" stroke-width="3.6" stroke-dasharray="13 9"/>
-          <rect x="480" y="478" width="130" height="50" fill="#C9D8C0" stroke="#6B8F5A" stroke-width="3.6"/>
-          <rect x="720" y="574" width="366" height="94" fill="#E5E1D6" stroke="#8A8478" stroke-width="3.6" stroke-dasharray="18 9"/>
-          <rect x="600" y="548" width="90" height="30" fill="#FFFFFF" stroke="#44403A" stroke-width="3.6"/>
-          <circle cx="400" cy="512" r="34" fill="#EDEAE2" stroke="#6B6255" stroke-width="3.1" stroke-dasharray="11 9"/>
-          <rect x="540" y="410" width="62" height="20" fill="#FFFFFF" stroke="#1F5F8B" stroke-width="2.7"/>
-          <rect x="620" y="410" width="62" height="20" fill="#FFFFFF" stroke="#1F5F8B" stroke-width="2.7"/>
-          <rect x="700" y="410" width="62" height="20" fill="#FFFFFF" stroke="#1F5F8B" stroke-width="2.7"/>
-          <rect x="780" y="410" width="62" height="20" fill="#FFFFFF" stroke="#1F5F8B" stroke-width="2.7"/>
-        </g>
-
-        <g transform="translate(480 390) rotate(7) scale(0.46) translate(-590 -370)"
-           stroke="#C4BDB2" stroke-width="6" fill="none" stroke-linecap="round">
-          <path d="M200 470 L1000 470"/>
-          <path d="M645 470 L645 548"/>
-          <path d="M400 478 L400 470"/>
-          <path d="M560 430 L560 470"/>
-          <path d="M700 430 L700 470"/>
-          <path d="M820 430 L820 470"/>
-          <path d="M180 424 L180 470"/>
-          <path d="M990 424 L990 470"/>
-        </g>
-
-        <g class="ly-move" transform="translate(480 390) rotate(7) scale(0.46) translate(-590 -370)"
-           fill="none" stroke="#7A2E2D" stroke-width="7" stroke-dasharray="14 9" stroke-linecap="round">
-          <path d="M645 548 L645 502 L440 502" marker-end="url(#arr)"/>
-          <path d="M400 478 L400 470 L700 470 L700 434" marker-end="url(#arr)"/>
-          <path d="M800 470 L950 470 L950 430" marker-end="url(#arr)"/>
-          <path d="M990 430 L990 545 L700 545" marker-end="url(#arr)"/>
-        </g>
-
-        <g class="ly-lim" transform="translate(480 390) rotate(7) scale(0.46) translate(-590 -370)">
-          <rect x="90" y="90" width="180" height="420" fill="#F6D9D9" opacity="0.55"/>
-          <rect x="90" y="90" width="180" height="420" fill="url(#hatch-lep)" opacity="0.75"/>
-          <rect x="90" y="90" width="180" height="420" fill="none" stroke="#C0392B" stroke-width="3.1"/>
-          <rect x="890" y="90" width="200" height="420" fill="#F6D9D9" opacity="0.55"/>
-          <rect x="890" y="90" width="200" height="420" fill="url(#hatch-lep)" opacity="0.75"/>
-          <rect x="890" y="90" width="200" height="420" fill="none" stroke="#C0392B" stroke-width="3.1"/>
-        </g>
-
-        <g class="ly-lim">
-          <polygon points="121.8,126.5 1081.6,312.9 670.9,596.5 92.2,551.7"
-                   fill="none" stroke="#9A9386" stroke-width="1" stroke-dasharray="4 3"/>
-        </g>
-
-        <g text-anchor="middle">
-          <text x="524" y="350" font-size="8" fill="#2A5C80" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">класс A/B+, отапливаемые площади</text>
-          <text x="524" y="366" font-size="13" font-weight="600" fill="#173E5B" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">Складской блок</text>
-          <text x="524" y="382" font-size="9.5" fill="#173E5B" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">12 000–15 000 м² · до 2 эт.</text>
-
-          <text x="385" y="288" font-size="9" font-weight="600" fill="#8A4A12" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">Производство и сервис</text>
-          <text x="385" y="301" font-size="8" fill="#8A4A12" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">20–30% площадей</text>
-
-          <text x="303" y="268" font-size="9" font-weight="600" fill="#4F4A42" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">Открытые площадки:</text>
-          <text x="303" y="281" font-size="8" fill="#4F4A42" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">отстой фур, контейнеры</text>
-
-          <text x="293" y="366" font-size="8" fill="#4F4A42" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">проезды</text>
-
-          <text x="669" y="336" font-size="9" font-weight="600" fill="#4F4A42" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">Открытые площадки:</text>
-          <text x="669" y="349" font-size="8" fill="#4F4A42" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">отстой фур, контейнеры,</text>
-          <text x="669" y="361" font-size="8" fill="#4F4A42" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">технологические проезды</text>
-
-          <text x="452" y="451" font-size="8.5" fill="#3C5C30" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">парковка</text>
-
-          <text x="494" y="484" font-size="8" font-weight="600" fill="#2C2A26" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">КПП</text>
-          <text x="494" y="498" font-size="8" fill="#2C2A26" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">въезд с А-118 (КАД)</text>
-
-          <text x="609" y="518" font-size="10" font-weight="600" fill="#5F5A50" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">Фаза 2 · АЗС / СТО</text>
-          <text x="609" y="532" font-size="8" fill="#6B6255" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">опционально, после согласований</text>
-
-          <text x="370" y="462" font-size="8" fill="#4A453D" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">разворотная</text>
-          <text x="370" y="473" font-size="8" fill="#4A453D" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">площадка</text>
-
-          <text x="523" y="439" font-size="8" fill="#1F5F8B" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">доки / рампы</text>
-
-          <text x="200" y="316" font-size="8" font-weight="600" fill="#A3301F" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">Охранная зона ВЛ 110 кВ</text>
-          <text x="200" y="328" font-size="8" fill="#A3301F" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">(я-7, я-8) ≈23,5% площади</text>
-          <text x="200" y="340" font-size="8" fill="#A3301F" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">без кап. зданий</text>
-
-          <text x="790" y="380" font-size="8" font-weight="600" fill="#A3301F" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">Охранная зона ВЛ 110 кВ</text>
-          <text x="790" y="392" font-size="8" fill="#A3301F" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">(я-7, я-8) ≈23,5% площади</text>
-          <text x="790" y="404" font-size="8" fill="#A3301F" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">без кап. зданий</text>
-
-          <text x="466" y="504" font-size="9" font-weight="600" fill="#8A6A1F" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">Придорожная полоса А-118 (КАД) ≈51,2%</text>
-          <text x="466" y="518" font-size="8" fill="#8A6A1F" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">нужно согласование с владельцем дороги</text>
-
-          <text x="128" y="107" font-size="9" fill="#6B6255" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">граница участка 47:07:1044001:141</text>
-
-          <text x="152" y="144" font-size="7.5" fill="#7C7568" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">отступ 3 м от границы</text>
-          <text x="152" y="537" font-size="7.5" fill="#7C7568" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">отступ 5 м от улицы</text>
-        </g>
-
-        <g class="ly-move" font-size="8" fill="#7A2E2D" text-anchor="middle">
-          <text x="465" y="468" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">въезд с КАД</text>
-          <text x="455" y="421" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">маневрирование к докам</text>
-          <text x="605" y="440" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">отстой фур / контейнеры</text>
-          <text x="610" y="477" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round">выезд на КАД</text>
-        </g>
-
-        <g>
-          <line x1="40" y1="378" x2="40" y2="322" stroke="#44403A" stroke-width="1.2" marker-end="url(#arrN)"/>
-          <text x="40" y="314" text-anchor="middle" font-size="12" fill="#44403A">С</text>
-          <text x="40" y="392" text-anchor="middle" font-size="12" fill="#44403A">Ю</text>
-        </g>
-      </svg>
-
-      <div class="hint">«Застройка» — нейтральные силуэты объектов; они видны, когда слой «Зонирование» выключен. Подписи охранных зон и придорожной полосы не отключаются.</div>
+      <div class="hint">Схема отображается из файла <b>plan.jpg</b> (или <b>plan.png</b>). «Застройка», «Зонирование», «Движение грузовиков», «Ограничения» — переключатели векторной версии, на статичном изображении они не меняют слои.</div>
 
       <div class="legend">
-        <div class="leg"><span class="chip c-wh"></span><span>Складской блок</span></div>
-        <div class="leg"><span class="chip c-pr"></span><span>Производство и сервис</span></div>
-        <div class="leg"><span class="chip c-op"></span><span>Открытые площадки</span></div>
-        <div class="leg"><span class="chip c-pk"></span><span>Парковка</span></div>
-        <div class="leg"><span class="chip c-sv"></span><span>Фаза 2 · дорожный сервис</span></div>
-        <div class="leg"><span class="chip c-lep"></span><span>Охранная зона ЛЭП (штриховка)<br><small>без кап. зданий</small></span></div>
-        <div class="leg"><span class="chip c-kad"></span><span>Придорожная полоса КАД<br><small>нужно согласование</small></span></div>
-        <div class="leg"><span class="chip c-rt"></span><span>Маршрут грузового транспорта</span></div>
+        <div class="leg"><span class="chip c-bnd"></span><span>Граница участка</span></div>
+        <div class="leg"><span class="chip c-road"></span><span>Внутренний проезд (7–7,5 м)</span></div>
+        <div class="leg"><span class="chip c-bld"></span><span>Здания и сооружения</span></div>
+        <div class="leg"><span class="chip c-open"></span><span>Открытые площадки</span></div>
+        <div class="leg"><span class="chip c-lep2"></span><span>Охранная зона ВЛ<br><small>без кап. зданий</small></span></div>
+        <div class="leg"><span class="chip c-cont"></span><span>Контейнерная площадка</span></div>
+        <div class="leg"><span class="chip c-rt2"></span><span>Маршрут грузового транспорта</span></div>
+        <div class="leg"><span class="chip c-grn"></span><span>Озеленение</span></div>
       </div>
     </div>
   </div>
@@ -354,14 +215,11 @@
   <div class="wrap">
     <div class="eyebrow">Объём</div>
     <h2 class="sec-h">Как это будет выглядеть</h2>
-    <p class="sec-sub">Вечерняя подача: тёплый свет в окнах склада, фонари у въезда, грузовик у доков.</p>
+    <p class="sec-sub">Дневной вид с высоты: склад с доками, открытые площадки с фурами, контейнерная площадка, производственные модули и КПП.</p>
 
     <div class="iso">
       <div class="iso-img-wrap">
-        <!-- ВАША КАРТИНКА: Сохраните рендер в папку с этим файлом и назовите его render.jpg -->
-        <img src="render.jpg" alt="Вечерний вид складского комплекса" onerror="this.style.display='none'; document.getElementById('img-placeholder').style.display='flex';">
-        
-        <!-- Заглушка, если файл render.jpg не найден -->
+        <img src="render.jpg" alt="Дневной вид складского комплекса с высоты" onerror="this.style.display='none'; document.getElementById('img-placeholder').style.display='flex';">
         <div id="img-placeholder" class="iso-fallback">
           <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 16px; opacity: 0.5;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
           <p style="font-size: 18px; font-weight: 600; margin: 0 0 8px 0;">Изображение не найдено</p>
@@ -369,7 +227,7 @@
         </div>
       </div>
       <div class="iso-cap">
-        <div class="a">Вечерний вид с высоты · въезд со стороны А-118 (КАД)</div>
+        <div class="a">Дневной вид с высоты · въезд со стороны А-118 (КАД)</div>
         <div class="b">иллюстрация, не архитектурный рендер</div>
       </div>
     </div>
